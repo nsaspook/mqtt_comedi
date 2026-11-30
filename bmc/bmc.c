@@ -326,6 +326,23 @@ int main(int argc, char *argv[])
 
 		fflush(fout);
 		while (true) {
+			if (ha_flag_vars_ss.connection_error > 3) {
+				if (ha_flag_vars_ss.reconnect == false) {
+					ha_flag_vars_ss.reconnect = true;
+					fprintf(fout, "%s Trying to reconnect MQTTClient.\r\n", log_time(false));
+					fflush(fout);
+					bmc_mqtt_init();
+					ha_flag_vars_ss.reconnect_retrys++;
+				} else {
+					if (ha_flag_vars_ss.connection_retry++ > 10) {
+						ha_flag_vars_ss.reconnect = false;
+						ha_flag_vars_ss.connection_error = 0;
+						ha_flag_vars_ss.connection_retry = 0;
+						fprintf(fout, "%s MQTTClient retry reconnection.\r\n", log_time(false));
+						fflush(fout);
+					}
+				}
+			}
 			usleep(MAIN_DELAY); // sample rate ~1 msec
 			get_data_sample();
 

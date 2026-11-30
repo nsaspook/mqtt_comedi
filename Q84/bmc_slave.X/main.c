@@ -956,7 +956,11 @@ int main(void)
 						if (ha_daq_calib.em_model == PZEM_M) {
 							snprintf(get_vterm_ptr(3, MAIN_VTERM), MAX_TEXT, "%4.0f %4.0f %4.0fPh %2.0fW               ", imd_tmp.rpp1s, imd_tmp.rpp2s, imd_tmp.rpp3s, imd_tmp.tps);
 						} else {
-							snprintf(get_vterm_ptr(3, MAIN_VTERM), MAX_TEXT, "%4.0f %4.0f %4.0f %4.0fQ               ", imd_tmp.ap1s / 10.0f, imd_tmp.ap2s / 10.0f, imd_tmp.ap3s / 10.0f, imd_tmp.tps / 10.0f);
+							if (spi_stat_ss.mui != 0x61DB5) {
+								snprintf(get_vterm_ptr(3, MAIN_VTERM), MAX_TEXT, "%4.0f %4.0f %4.0f %4.0fQ               ", imd_tmp.ap1s / 10.0f, imd_tmp.ap2s / 10.0f, imd_tmp.ap3s / 10.0f, imd_tmp.tps / 10.0f);
+							} else {
+								snprintf(get_vterm_ptr(3, MAIN_VTERM), MAX_TEXT, "%4.0f %4.0f %4.0f %4.0fQ               ", imd_tmp.ap1s, imd_tmp.ap2s, imd_tmp.ap3s, imd_tmp.tps);
+							}
 						}
 					}
 				}
@@ -976,7 +980,11 @@ int main(void)
 #endif
 				}
 				if ((ha_daq_calib.em_model == PZEM_M) || (ha_daq_calib.em_model == WEM30_M)) {
-					snprintf(get_vterm_ptr(2, INFO_VTERM), MAX_TEXT, "%4.2fHz %3.1fQ %3.2fPf                       ", (float) imd_tmp.hz, ((float) imd_tmp.varsys), (float) imd_tmp.pfsys);
+					if (ha_daq_calib.em_model == WEM30_M) {
+						snprintf(get_vterm_ptr(2, INFO_VTERM), MAX_TEXT, "%4.2fHz %3.1fQ %3.2fPf                       ", (float) imd_tmp.hz, ((float) imd_tmp.tps / 10.0f), (float) imd_tmp.pfl3);
+					} else {
+						snprintf(get_vterm_ptr(2, INFO_VTERM), MAX_TEXT, "%4.2fHz %3.1fQ %3.2fPf                       ", (float) imd_tmp.hz, ((float) imd_tmp.varsys), (float) imd_tmp.pfsys);
+					}
 				} else {
 					snprintf(get_vterm_ptr(2, INFO_VTERM), MAX_TEXT, "%4.2fHz %3.2fQ %3.2fPf                       ", (float) emt.hz / 1000.0f, ((float) em.varsys), ((float) em.pfsys));
 				}
@@ -988,7 +996,8 @@ int main(void)
 						snprintf(get_vterm_ptr(3, INFO_VTERM), MAX_TEXT, "%4.0fW %4.0fVA %3.2fPf             ", (float) em.wl1 / 10.0f, (float) em.val1 / 10.f, (float) em.pfl1 / 1000.0f);
 					}
 				} else {
-					snprintf(get_vterm_ptr(3, INFO_VTERM), MAX_TEXT, "%3.2fW %3.2fVA %3.2fPf             ", imd_tmp.ap1s * 1.0f, imd_tmp.rpp1s * 1.0f, (float) em.pfl3 / 10.0f);
+					snprintf(get_vterm_ptr(3, INFO_VTERM), MAX_TEXT, "%3.2fW %3.2fVA %3.2fPf             ", imd_tmp.ap1s * 1.0f, imd_tmp.rpp1s * 1.0f, (float) em.pfl1 / 10.0f);
+					snprintf(get_vterm_ptr(2, INFO_VTERM), MAX_TEXT, "%4.2fHz %3.1fQ %3.2fPf                       ", (float) imd_tmp.hz, ((float) imd_tmp.tps), (float) imd_tmp.pfl2);
 				}
 				/*
 				 * DBUG text screen

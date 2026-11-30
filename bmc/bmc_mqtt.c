@@ -507,45 +507,47 @@ bool use_cal_file(FILE * file, bool write)
  */
 void bmc_mqtt_init(void)
 {
-	usleep(SYSTEMD_DELAY); // for slow systemd systems with no rc.local support
-	E.mqtt_count = 0;
-	gethostname(hname, hname_len);
-	hname[12] = 0;
-	printf("\r\n  LOG Version %s : MQTT Version %s : Host Name %s\r\n", LOG_VERSION, MQTT_VERSION, hname);
-	showIP();
-	skeleton_daemon();
+	if (ha_flag_vars_ss.reconnect == false) {
+		usleep(SYSTEMD_DELAY); // for slow systemd systems with no rc.local support
+		E.mqtt_count = 0;
+		gethostname(hname, hname_len);
+		hname[12] = 0;
+		printf("\r\n  LOG Version %s : MQTT Version %s : Host Name %s\r\n", LOG_VERSION, MQTT_VERSION, hname);
+		showIP();
+		skeleton_daemon();
 #ifdef LOG_TO_FILE
-	fout = fopen(LOG_TO_FILE, "a");
-	if (fout == NULL) {
-		fout = fopen(LOG_TO_FILE_ALT, "a");
+		fout = fopen(LOG_TO_FILE, "a");
 		if (fout == NULL) {
-			fout = fopen(LOG_TO_FILE_ALT, "a+"); // create a new file
+			fout = fopen(LOG_TO_FILE_ALT, "a");
+			if (fout == NULL) {
+				fout = fopen(LOG_TO_FILE_ALT, "a+"); // create a new file
+			}
 		}
-	}
 #else
-	fout = stdout;
+		fout = stdout;
 #endif
 
 #ifdef CAL_FILE
-	calfile = fopen(CAL_FILE, "r");
-	if (calfile == NULL) {
-		calfile = fopen(CAL_FILE_ALT, "r");
+		calfile = fopen(CAL_FILE, "r");
 		if (calfile == NULL) {
-			calfile = fopen(CAL_FILE, "a+"); // create a new file
-			if (calfile != NULL) {
-				ha_daq_host.calib.newfile = true;
+			calfile = fopen(CAL_FILE_ALT, "r");
+			if (calfile == NULL) {
+				calfile = fopen(CAL_FILE, "a+"); // create a new file
+				if (calfile != NULL) {
+					ha_daq_host.calib.newfile = true;
+				}
+			} else {
+				ha_daq_host.calib.oldfile = true;
 			}
 		} else {
 			ha_daq_host.calib.oldfile = true;
 		}
-	} else {
-		ha_daq_host.calib.oldfile = true;
-	}
 #endif
-	fprintf(fout, "\r\n%s LOG Version %s : MQTT Version %s : Host Name %s", log_time(false), LOG_VERSION, MQTT_VERSION, hname);
-	fflush(fout);
+		fprintf(fout, "\r\n%s LOG Version %s : MQTT Version %s : Host Name %s", log_time(false), LOG_VERSION, MQTT_VERSION, hname);
+		fflush(fout);
 
-	set_bmc_timer();
+		set_bmc_timer();
+	}
 
 	if (ha_daq_host.hindex == OPEN_HOST) {
 		strncpy((char *) &ha_daq_host.clients[OPEN_HOST][strlen(ha_daq_host.clients[OPEN_HOST])], (char *) &ha_daq_host.hosts[OPEN_HOST][0], BMC_MAXHOST);
@@ -556,14 +558,14 @@ void bmc_mqtt_init(void)
 			MQTTCLIENT_PERSISTENCE_NONE, NULL);
 		conn_opts_p.keepAliveInterval = KAI;
 		conn_opts_p.retryInterval = MQTT_RECONN;
-		conn_opts_p.cleansession = 0;
+		conn_opts_p.cleansession = true;
 		hname_ptr = LADDRESS;
 	} else {
 		MQTTClient_create(&E.client_p, ha_daq_host.mqtt[ha_daq_host.hindex], (const char *) &ha_daq_host.clients[ha_daq_host.hindex],
 			MQTTCLIENT_PERSISTENCE_NONE, NULL);
 		conn_opts_p.keepAliveInterval = KAI;
 		conn_opts_p.retryInterval = MQTT_RECONN;
-		conn_opts_p.cleansession = 0;
+		conn_opts_p.cleansession = true;
 		hname_ptr = (char *) ha_daq_host.mqtt[ha_daq_host.hindex];
 	}
 
@@ -825,11 +827,11 @@ void mqtt_bmc_data(MQTTClient client_p, const char * topic_p)
 		 * send operating logs to file
 		 */
 		if (ok_data) {
-			fprintf(fout, "%s Sending Comedi data to MQTT server %s, Topic %s, DO 0x%.4x DI 0x%.6x, goods %d, bads %d:%d, d_id %d\n", log_time(false), ha_daq_host.mqtt[ha_daq_host.hindex], topic_p, bmc.dataout.dio_buf, ~datain & 0x3fffff, goods, bads, bads_resets, R.d_id);
+			fprintf(fout, "%s Sending Comedi data to MQTT server %s, Topic %s, DO 0x%.4x DI 0x%.6x, goods %d, bads %d:%d:%d, d_id %d\n", log_time(false), ha_daq_host.mqtt[ha_daq_host.hindex], topic_p, bmc.dataout.dio_buf, ~datain & 0x3fffff, goods, bads, bads_resets, ha_flag_vars_ss.reconnect_retrys, R.d_id);
 		} else {
 			if ((bmc.BOARD == bmcboard) && SERIAL_OPEN) {
 				bads++;
-				fprintf(fout, "%s Sending Comedi data to MQTT server %s, Topic %s, DO 0x%.4x DI 0x%.6x, DAQ %s, OK Data %d, bads %d:%d, d_id %d, Overruns %d validate failure code %d\n", log_time(false), ha_daq_host.mqtt[ha_daq_host.hindex], topic_p, bmc.dataout.dio_buf, ~datain & 0x3fffff, tmp_test_ptr, ok_data, bads, bads_resets, R.d_id, overrun, validate_failure);
+				fprintf(fout, "%s Sending Comedi data to MQTT server %s, Topic %s, DO 0x%.4x DI 0x%.6x, DAQ %s, OK Data %d, bads %d:%d:%d, d_id %d, Overruns %d validate failure code %d\n", log_time(false), ha_daq_host.mqtt[ha_daq_host.hindex], topic_p, bmc.dataout.dio_buf, ~datain & 0x3fffff, tmp_test_ptr, ok_data, bads, bads_resets, ha_flag_vars_ss.reconnect_retrys, R.d_id, overrun, validate_failure);
 				if (bads_resets > KAI) {
 					bads = 0;
 					bads_resets++;
@@ -1074,21 +1076,7 @@ void mqtt_bmc_data(MQTTClient client_p, const char * topic_p)
 
 		if ((client_status = MQTTClient_publishMessage(client_p, topic_p, &pubmsg, &token)) != MQTTCLIENT_SUCCESS) {
 			fprintf(fout, "%s MQTTClient_publishMessage error: %d\r\n", log_time(false), client_status);
-			if (ha_flag_vars_ss.connection_error++ > 3) {
-				if (ha_flag_vars_ss.reconnect == false) {
-					ha_flag_vars_ss.reconnect = true;
-					fprintf(fout, "%s Trying to reconnect MQTTClient.\r\n", log_time(false));
-					MQTTClient_disconnect(client_p, 200);
-					bmc_mqtt_init();
-				} else {
-					fprintf(fout, "%s MQTTClient reconnection failed.\r\n", log_time(false));
-					if (ha_flag_vars_ss.connection_retry++ > 10) {
-						ha_flag_vars_ss.reconnect = false;
-						ha_flag_vars_ss.connection_error = 0;
-						ha_flag_vars_ss.connection_retry = 0;
-					}
-				}
-			}
+			ha_flag_vars_ss.connection_error++;
 			fflush(fout);
 		};
 		// a busy, wait loop for the async delivery thread to complete
