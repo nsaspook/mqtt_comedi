@@ -294,7 +294,7 @@ int main(int argc, char *argv[])
 	/*
 	 * start the MQTT processing
 	 */
-	bmc_mqtt_init();
+	bmc_mqtt_init(true);
 
 	if (do_ao_only) {
 		if (init_dac(0.0, 25.0, false) < 0) {
@@ -330,7 +330,7 @@ int main(int argc, char *argv[])
 					ha_flag_vars_ss.reconnect = true;
 					fprintf(fout, "%s Trying to reconnect MQTTClient.\r\n", log_time(false));
 					fflush(fout);
-					bmc_mqtt_init();
+					bmc_mqtt_init(false);
 					ha_flag_vars_ss.reconnect_retrys++;
 				} else {
 					if (ha_flag_vars_ss.connection_retry++ > 10) {
