@@ -326,7 +326,7 @@ int main(int argc, char *argv[])
 
 		fflush(fout);
 		while (true) {
-			if (ha_flag_vars_ss.connection_error > 3) {
+			if (ha_flag_vars_ss.connection_error > MQTT_ERRORS) {
 				if (ha_flag_vars_ss.reconnect == false) {
 					ha_flag_vars_ss.reconnect = true;
 					fprintf(fout, "%s Trying to reconnect MQTTClient.\r\n", log_time(false));
@@ -334,7 +334,7 @@ int main(int argc, char *argv[])
 					bmc_mqtt_init(false);
 					ha_flag_vars_ss.reconnect_retrys++;
 				} else {
-					if (ha_flag_vars_ss.connection_retry++ > 10) {
+					if (ha_flag_vars_ss.connection_retry++ > MQTT_RETRYS) {
 						ha_flag_vars_ss.reconnect = false;
 						ha_flag_vars_ss.connection_error = 0;
 						ha_flag_vars_ss.connection_retry = 0;
