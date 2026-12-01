@@ -574,7 +574,9 @@ void bmc_mqtt_init(const bool boot_init)
 	if ((E.rc = MQTTClient_connect(E.client_p, &conn_opts_p)) != MQTTCLIENT_SUCCESS) {
 		fprintf(fout, "%s Failed to connect MQTT server, return code %d %s, %s\n", log_time(false), E.rc, hname_ptr, (const char *) &ha_daq_host.clients[ha_daq_host.hindex]);
 		fflush(fout);
-		exit(EXIT_FAILURE);
+		if (boot_init) {
+			exit(EXIT_FAILURE);
+		}
 	}
 
 	MQTTClient_subscribe(E.client_p, ha_daq_host.topics[ha_daq_host.hindex], QOS); // remote DAQ data for the HA_Energy system

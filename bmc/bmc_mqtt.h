@@ -86,6 +86,9 @@ extern "C" {
 
 #define BVSOC_SLOTS     12      // 24V LiFePO4 Battery to SOC data table slots
 
+	static const uint32_t MQTT_ERRORS = 3;
+	static const uint32_t MQTT_RETRYS = 10;
+
 	/*
 	 * maps the EM540 modbus registers to int32_t and uint16_t values
 	 */
