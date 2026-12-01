@@ -503,11 +503,11 @@ bool use_cal_file(FILE * file, bool write)
 
 /** \file bmc_mqtt.c
  *
- * boot startup init
+ * boot startup init and MQTT broker reconnect
  */
-void bmc_mqtt_init(void)
+void bmc_mqtt_init(const bool boot_init)
 {
-	if (ha_flag_vars_ss.reconnect == false) {
+	if (boot_init) {
 		usleep(SYSTEMD_DELAY); // for slow systemd systems with no rc.local support
 		E.mqtt_count = 0;
 		gethostname(hname, hname_len);
