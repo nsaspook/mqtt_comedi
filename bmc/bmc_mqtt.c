@@ -1065,6 +1065,16 @@ void mqtt_bmc_data(MQTTClient client_p, const char * topic_p)
 		cJSON_AddStringToObject(json, (const char *) &ha_daq_host.bname[ha_daq_host.hindex], FW_Date);
 		strncpy(&ha_daq_host.bname[ha_daq_host.hindex][mqtt_id_b], "build_time", BMC_MAXHOST);
 		cJSON_AddStringToObject(json, (const char *) &ha_daq_host.bname[ha_daq_host.hindex], FW_Time);
+
+		strncpy(&ha_daq_host.bname[ha_daq_host.hindex][mqtt_id_b], "link_goods", BMC_MAXHOST);
+		cJSON_AddNumberToObject(json, (const char *) &ha_daq_host.bname[ha_daq_host.hindex], (double) goods);
+		strncpy(&ha_daq_host.bname[ha_daq_host.hindex][mqtt_id_b], "link_bads", BMC_MAXHOST);
+		cJSON_AddNumberToObject(json, (const char *) &ha_daq_host.bname[ha_daq_host.hindex], (double) bads);
+		strncpy(&ha_daq_host.bname[ha_daq_host.hindex][mqtt_id_b], "link_bads_resets", BMC_MAXHOST);
+		cJSON_AddNumberToObject(json, (const char *) &ha_daq_host.bname[ha_daq_host.hindex], (double) bads_resets);
+		strncpy(&ha_daq_host.bname[ha_daq_host.hindex][mqtt_id_b], "link_retrys", BMC_MAXHOST);
+		cJSON_AddNumberToObject(json, (const char *) &ha_daq_host.bname[ha_daq_host.hindex], (double) ha_flag_vars_ss.reconnect_retrys);
+
 		time(&rawtime);
 		strncpy(&ha_daq_host.bname[ha_daq_host.hindex][mqtt_id_b], "sequence_time", BMC_MAXHOST);
 		cJSON_AddNumberToObject(json, (const char *) &ha_daq_host.bname[ha_daq_host.hindex], (double) rawtime);
