@@ -45,7 +45,7 @@ extern "C" {
 #define GTI_TOKEN_DELAY 300
 
 #define MAIN_DELAY      1250 // 1.0 msec comedi sample rate max
-#define SYSTEMD_DELAY 8000000 // 5 seconds for systemd bootup and networking to get going
+#define SYSTEMD_DELAY 8000000 // 8 seconds for systemd bootup and networking to get going
 
 #define QOS             2
 
@@ -86,8 +86,8 @@ extern "C" {
 
 #define BVSOC_SLOTS     12      // 24V LiFePO4 Battery to SOC data table slots
 
-	static const uint32_t MQTT_ERRORS = 3;
-	static const uint32_t MQTT_RETRYS = 10;
+	static const uint32_t MQTT_ERRORS = 2;
+	static const uint32_t MQTT_RETRYS = 5;
 
 	/*
 	 * maps the EM540 modbus registers to int32_t and uint16_t values
