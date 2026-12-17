@@ -67,7 +67,7 @@ extern "C" {
 	};
 
 	extern volatile struct spi_stat_type_ss spi_stat_ss;
-	extern struct ha_daq_calib_type ha_daq_calib;
+	extern struct ha_daq_calib_type ha_daq_calib, r_cal;
 	extern struct bmc_settings S;
 
 	enum EMETER_MODEL set_calibration(unsigned long long);
@@ -75,7 +75,7 @@ extern "C" {
 	float phy_chan5(uint16_t);
 
 	bool read_cal_data(void);
-	void write_cal_data(void);
+	uint8_t  write_cal_data(void);
 	void update_cal_data(void);
 	double Volts_to_SOC(const double);
 

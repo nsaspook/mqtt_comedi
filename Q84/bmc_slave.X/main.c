@@ -145,7 +145,7 @@
 #pragma config ODCON = OFF      // CRC on boot output pin open drain bit (Pin drives both high-going and low-going signals)
 
 // CONFIG10
-#pragma config CP = ON         // PFM and Data EEPROM Code Protection bit (PFM and Data EEPROM code protection enabled)
+#pragma config CP = OFF         // PFM and Data EEPROM Code Protection bit (PFM and Data EEPROM code protection enabled)
 
 // CONFIG11
 #pragma config BOOTSCEN = OFF   // CRC on boot scan enable for boot area (CRC on boot will not include the boot area of program memory in its calculation)
@@ -471,6 +471,13 @@ int main(void)
 		boot_char = '!';
 	}
 
+	/*
+	 * Normal reboot
+	 */
+	if (PCON0bits.RI) {
+		boot_char = '*';
+	}
+
 	// Initialize the device
 	SYSTEM_Initialize();
 
@@ -599,16 +606,12 @@ int main(void)
 		if (ha_daq_calib.c_do_cal) {
 			ha_daq_calib.c_do_cal = false;
 			if (read_cal_data()) { // check for valid calibrations data in EEPROM
-				sprintf(get_vterm_ptr(0, MAIN_VTERM), "Read EEPROM DATA    ");
 				update_cal_data(); // do calibrations
-				sprintf(get_vterm_ptr(1, MAIN_VTERM), "Update EEPROM DATA  ");
 				write_cal_data(); // update the EEPROM
-				sprintf(get_vterm_ptr(1, MAIN_VTERM), "Write EEPROM DATA   ");
 				read_cal_data();
 			} else {
-				sprintf(get_vterm_ptr(0, MAIN_VTERM), "Invalid EEPROM DATA ");
+				sprintf(get_vterm_ptr(0, MAIN_VTERM), "Invalid EEPROM %x", r_cal.checkmark);
 			}
-			sprintf(get_vterm_ptr(3, MAIN_VTERM), "Calibration Complete ");
 			set_vterm(V.vterm); // set to buffer 0
 			refresh_lcd();
 			WaitMs(WLDELAY);
@@ -728,8 +731,8 @@ int main(void)
 				update_cal_data();
 				sprintf(get_vterm_ptr(0, MAIN_VTERM), "Read EEPROM DATA    ");
 			} else {
-				sprintf(get_vterm_ptr(0, MAIN_VTERM), "Invalid EEPROM DATA ");
-				//				update_cal_data();
+				sprintf(get_vterm_ptr(0, MAIN_VTERM), "Invalid EEPROM %x", r_cal.checkmark);
+				update_cal_data();
 				write_cal_data();
 				timeout = true;
 			}

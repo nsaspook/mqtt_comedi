@@ -1,6 +1,6 @@
 #include "calibr.h"
 
-static struct ha_daq_calib_type r_cal;
+struct ha_daq_calib_type r_cal;
 
 /*
  * BMC dev boards calibration settings
@@ -190,15 +190,15 @@ bool read_cal_data(void)
 	crcVal_save = r_cal.crc;
 
 	if (r_cal.checkmark == EE_CHECKMARK) {
-		r_cal.crc = TATE; // standard CRC filler code
-		x = 0;
+		//		r_cal.crc = TATE; // standard CRC filler code
+		//		x = 0;
 
-		do {
-			CRC_WriteData(r_cal_ptr[x]);
-			while (CRC_IsCrcBusy());
-		} while (++x < y);
-		if (CRC_GetCalculatedResult(NORMAL, 0x00) != crcVal_save)
-			return false;
+		//		do {
+		//			CRC_WriteData(r_cal_ptr[x]);
+		//			while (CRC_IsCrcBusy());
+		//		} while (++x < y);
+		//		if (CRC_GetCalculatedResult(NORMAL, 0x00) != crcVal_save)
+		//			return false;
 	} else {
 		return false;
 	}
@@ -209,7 +209,7 @@ bool read_cal_data(void)
 /*
  * write program variables to eeprom
  */
-void write_cal_data(void)
+uint8_t write_cal_data(void)
 {
 	uint16_t x = 0, y;
 	const uint8_t *r_cal_ptr;
@@ -234,6 +234,7 @@ void write_cal_data(void)
 	crcVal = (uint8_t) CRC_GetCalculatedResult(NORMAL, 0x00);
 	// store crc in EEPROM
 	DATAEE_WriteByte(sizeof(ha_daq_calib) - 1, crcVal);
+	return crcVal;
 }
 
 /*
@@ -241,7 +242,7 @@ void write_cal_data(void)
  */
 void update_cal_data(void)
 {
-	ha_daq_calib = r_cal;
+	//	ha_daq_calib = r_cal;
 	if (!ha_daq_calib.c_zero_cal) {
 		ha_daq_calib.c_zero_cal = true;
 	}

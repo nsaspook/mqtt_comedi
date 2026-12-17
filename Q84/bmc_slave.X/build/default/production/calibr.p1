@@ -33,6 +33,8 @@ Version 4.0 HI-TECH Software Intermediate Code
 [v _CRC_StartCrc `TF24167 ~T0 @X0 0 e ]
 "225 ./mcc_generated_files/memory.h
 [v _DATAEE_ReadByte `(uc ~T0 @X0 0 ef1`us ]
+"212
+[v _DATAEE_WriteByte `(v ~T0 @X0 0 ef2`us`uc ]
 "174 ./mcc_generated_files/crc.h
 [v _CRC_WriteData `(a ~T0 @X0 0 ef1`ul ]
 [v F24174 `(a ~T0 @X0 1 tf ]
@@ -40,8 +42,6 @@ Version 4.0 HI-TECH Software Intermediate Code
 [v _CRC_IsCrcBusy `TF24174 ~T0 @X0 0 e ]
 "212
 [v _CRC_GetCalculatedResult `(ul ~T0 @X0 0 ef2`a`ul ]
-"212 ./mcc_generated_files/memory.h
-[v _DATAEE_WriteByte `(v ~T0 @X0 0 ef2`us`uc ]
 "290 /root/.mchp_packs/Microchip/PIC18F-Q_DFP/1.31.492/xc8/pic/include/proc/pic18f57q84.h
 [; <" BOOTREG equ 038h ;# ">
 "322
@@ -3828,7 +3828,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 -> .17.0 `f
 ]
 "3 calibr.c
-[v _r_cal `S3411 ~T0 @X0 1 s ]
+[v _r_cal `S3411 ~T0 @X0 1 e ]
 "8
 [v _HV_SCALE4_0 `Cf ~T0 @X0 1 s ]
 [i _HV_SCALE4_0
@@ -4220,34 +4220,9 @@ Version 4.0 HI-TECH Software Intermediate Code
 "192
 [e $ ! == -> . _r_cal 12 `ui -> -> 6487 `i `ui 3442  ]
 {
-"193
-[e = . _r_cal 13 -> -> 66 `i `uc ]
-"194
-[e = _x -> -> 0 `i `us ]
-"196
-[e :U 3445 ]
-{
-"197
-[e ( _CRC_WriteData (1 -> *U + _r_cal_ptr * -> _x `ux -> -> # *U _r_cal_ptr `ui `ux `ul ]
-"198
-[e $U 3446  ]
-[e :U 3447 ]
-[e :U 3446 ]
-[e $ != -> ( _CRC_IsCrcBusy ..  `i -> 0 `i 3447  ]
-[e :U 3448 ]
-"199
-}
-[e $ < -> =+ _x -> -> 1 `i `us `ui -> _y `ui 3445  ]
-[e :U 3444 ]
-"200
-[e $ ! != ( _CRC_GetCalculatedResult (2 , -> -> 0 `i `a -> -> -> 0 `i `l `ul -> _crcVal_save `ul 3449  ]
-"201
-[e ) -> -> 0 `i `a ]
-[e $UE 3438  ]
-[e :U 3449 ]
 "202
 }
-[e $U 3450  ]
+[e $U 3443  ]
 [e :U 3442 ]
 {
 "203
@@ -4255,7 +4230,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e $UE 3438  ]
 "204
 }
-[e :U 3450 ]
+[e :U 3443 ]
 "205
 [e = . _r_cal 13 _crcVal_save ]
 "206
@@ -4265,7 +4240,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :UE 3438 ]
 }
 "212
-[v _write_cal_data `(v ~T0 @X0 1 ef ]
+[v _write_cal_data `(uc ~T0 @X0 1 ef ]
 "213
 {
 [e :U _write_cal_data ]
@@ -4291,96 +4266,97 @@ Version 4.0 HI-TECH Software Intermediate Code
 "226
 [e ( _CRC_StartCrc ..  ]
 "228
-[e :U 3454 ]
+[e :U 3447 ]
 {
 "229
 [e ( _DATAEE_WriteByte (2 , _x *U + _r_cal_ptr * -> _x `ux -> -> # *U _r_cal_ptr `ui `ux ]
 "230
 [e ( _CRC_WriteData (1 -> *U + _r_cal_ptr * -> _x `ux -> -> # *U _r_cal_ptr `ui `ux `ul ]
 "231
-[e $U 3455  ]
-[e :U 3456 ]
-[e :U 3455 ]
-[e $ != -> ( _CRC_IsCrcBusy ..  `i -> 0 `i 3456  ]
-[e :U 3457 ]
+[e $U 3448  ]
+[e :U 3449 ]
+[e :U 3448 ]
+[e $ != -> ( _CRC_IsCrcBusy ..  `i -> 0 `i 3449  ]
+[e :U 3450 ]
 "232
 }
-[e $ < -> =+ _x -> -> 1 `i `us `ui -> _y `ui 3454  ]
-[e :U 3453 ]
+[e $ < -> =+ _x -> -> 1 `i `us `ui -> _y `ui 3447  ]
+[e :U 3446 ]
 "234
 [e = _crcVal -> ( _CRC_GetCalculatedResult (2 , -> -> 0 `i `a -> -> -> 0 `i `l `ul `uc ]
 "236
 [e ( _DATAEE_WriteByte (2 , -> - -> # `S3411 `ui -> -> 1 `i `ui `us _crcVal ]
 "237
-[e :UE 3451 ]
+[e ) _crcVal ]
+[e $UE 3444  ]
+"238
+[e :UE 3444 ]
 }
-"242
-[v _update_cal_data `(v ~T0 @X0 1 ef ]
 "243
+[v _update_cal_data `(v ~T0 @X0 1 ef ]
+"244
 {
 [e :U _update_cal_data ]
 [f ]
-"244
-[e = _ha_daq_calib _r_cal ]
-"245
-[e $ ! ! != -> . _ha_daq_calib 8 `i -> 0 `i 3459  ]
-{
 "246
-[e = . _ha_daq_calib 8 -> -> 1 `i `uc ]
-"247
-}
-[e :U 3459 ]
-"249
-[e $ ! ! != -> . _ha_daq_calib 9 `i -> 0 `i 3460  ]
+[e $ ! ! != -> . _ha_daq_calib 8 `i -> 0 `i 3452  ]
 {
+"247
+[e = . _ha_daq_calib 8 -> -> 1 `i `uc ]
+"248
+}
+[e :U 3452 ]
 "250
-[e = . _ha_daq_calib 9 -> -> 1 `i `uc ]
+[e $ ! ! != -> . _ha_daq_calib 9 `i -> 0 `i 3453  ]
+{
 "251
-}
-[e :U 3460 ]
+[e = . _ha_daq_calib 9 -> -> 1 `i `uc ]
 "252
-[e :UE 3458 ]
 }
-"257
-[v _Volts_to_SOC `(d ~T0 @X0 1 ef1`Cd ]
+[e :U 3453 ]
+"253
+[e :UE 3451 ]
+}
 "258
+[v _Volts_to_SOC `(d ~T0 @X0 1 ef1`Cd ]
+"259
 {
 [e :U _Volts_to_SOC ]
-"257
-[v _bvoltage `Cd ~T0 @X0 1 r1 ]
 "258
-[f ]
+[v _bvoltage `Cd ~T0 @X0 1 r1 ]
 "259
-[v _slot `ul ~T0 @X0 1 a ]
+[f ]
 "260
+[v _slot `ul ~T0 @X0 1 a ]
+"261
 [v _soc `d ~T0 @X0 1 a ]
 [e = _soc -> -> .0.80 `f `d ]
-"265
+"266
 {
 [e = _slot -> -> -> 0 `i `l `ul ]
-[e $ < _slot -> -> -> 12 `i `l `ul 3462  ]
-[e $U 3463  ]
-[e :U 3462 ]
-{
-"266
-[e $ ! > _bvoltage -> *U + &U _bsoc_voltage * -> _slot `ux -> -> # *U &U _bsoc_voltage `ui `ux `d 3465  ]
+[e $ < _slot -> -> -> 12 `i `l `ul 3455  ]
+[e $U 3456  ]
+[e :U 3455 ]
 {
 "267
-[e = _soc -> *U + &U _bsoc_soc * -> _slot `ux -> -> # *U &U _bsoc_soc `ui `ux `d ]
+[e $ ! > _bvoltage -> *U + &U _bsoc_voltage * -> _slot `ux -> -> # *U &U _bsoc_voltage `ui `ux `d 3458  ]
+{
 "268
-}
-[e :U 3465 ]
+[e = _soc -> *U + &U _bsoc_soc * -> _slot `ux -> -> # *U &U _bsoc_soc `ui `ux `d ]
 "269
 }
-"265
-[e ++ _slot -> -> -> 1 `i `l `ul ]
-[e $ < _slot -> -> -> 12 `i `l `ul 3462  ]
-[e :U 3463 ]
-"269
-}
+[e :U 3458 ]
 "270
-[e ) _soc ]
-[e $UE 3461  ]
+}
+"266
+[e ++ _slot -> -> -> 1 `i `l `ul ]
+[e $ < _slot -> -> -> 12 `i `l `ul 3455  ]
+[e :U 3456 ]
+"270
+}
 "271
-[e :UE 3461 ]
+[e ) _soc ]
+[e $UE 3454  ]
+"272
+[e :UE 3454 ]
 }
