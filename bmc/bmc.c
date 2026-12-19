@@ -322,16 +322,18 @@ int main(int argc, char *argv[])
 		E.dac[0] = 1.23f;
 		E.dac[1] = 3.21f;
 
+		if (bmc.BOARD == usbboard) {
+			set_dac_volts(0, E.dac[0]);
+			set_dac_volts(1, E.dac[1]);
+		}
+
 		E.do_16b = 0x01;
 		E.di_16b = 0x10;
 
 		fflush(fout);
 		while (true) {
 			usleep(MAIN_DELAY); // sample rate ~1 msec
-			if (bmc.BOARD == usbboard) {
-				set_dac_raw(0, sine_wave[i++]);
-				set_dac_raw(1, sine_wave[i + 128]);
-			}
+
 			get_data_sample();
 
 			if (bmc.BOARD == bmcboard) {

@@ -1,5 +1,7 @@
 #include "bmc_mqtt.h"
 #include <math.h>
+#include <sys/mman.h>
+#include <sys/resource.h>
 
 #define COEF            12.0f
 #define channel_BADS 0xe
@@ -504,13 +506,13 @@ void bmc_mqtt_init(void)
 		MQTTClient_create(&E.client_p, LADDRESS, (const char *) &ha_daq_host.topics[ha_daq_host.hindex],
 			MQTTCLIENT_PERSISTENCE_NONE, NULL);
 		conn_opts_p.keepAliveInterval = KAI;
-		conn_opts_p.cleansession = 1;
+		conn_opts_p.cleansession = true;
 		hname_ptr = LADDRESS;
 	} else {
 		MQTTClient_create(&E.client_p, ha_daq_host.mqtt[ha_daq_host.hindex], (const char *) &ha_daq_host.clients[ha_daq_host.hindex],
 			MQTTCLIENT_PERSISTENCE_NONE, NULL);
 		conn_opts_p.keepAliveInterval = KAI;
-		conn_opts_p.cleansession = 1;
+		conn_opts_p.cleansession = true;
 		hname_ptr = (char *) ha_daq_host.mqtt[ha_daq_host.hindex];
 	}
 
@@ -530,6 +532,8 @@ void bmc_mqtt_init(void)
 	pubmsg.qos = QOS;
 	pubmsg.retained = 0;
 	ha_flag_vars_ss.deliveredtoken = 0;
+	mlockall(MCL_CURRENT);
+	setpriority(PRIO_PROCESS, 0, -1);
 }
 
 /*
