@@ -1,6 +1,8 @@
 #include "bmc_mqtt.h"
 #include <math.h>
 #include <ifaddrs.h>
+#include <sys/mman.h>
+#include <sys/resource.h>
 
 #define COEF            12.0f
 #define channel_BADS 0xe
@@ -587,6 +589,8 @@ void bmc_mqtt_init(const bool boot_init)
 	pubmsg.qos = QOS;
 	pubmsg.retained = 0;
 	ha_flag_vars_ss.deliveredtoken = 0;
+	mlockall(MCL_CURRENT);
+	setpriority(PRIO_PROCESS, 0, -1);
 }
 
 /*
