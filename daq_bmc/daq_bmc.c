@@ -87,7 +87,7 @@ for the FMx0 charge controller and for MODBUS power meters
 #include <linux/completion.h>
 #include <linux/gpio/consumer.h>
 
-#define bmc_version "version 1.36 "
+#define bmc_version "version 1.37 "
 #define spibmc_version "version 2.0 "
 
 //#define LED_LINK
@@ -596,8 +596,8 @@ static int32_t bmc_spi_exchange(const struct comedi_device *, struct bmc_packet_
 static int32_t bmc_spi_setspeed(const struct comedi_device *, uint32_t);
 static int32_t bmc_spi_packet(struct spi_device *, struct bmc_packet_type *, ktime_t);
 static int32_t daqbmc_bmc_get_config(const struct comedi_device *);
-static uint32_t daqbmc_bmc_get_mui(struct comedi_device *);
-static uint32_t daqbmc_bmc_get_ver(struct comedi_device *);
+static uint32_t daqbmc_bmc_get_mui(const struct comedi_device *);
+static uint32_t daqbmc_bmc_get_ver(const struct comedi_device *);
 
 /*
  * piBoardRev:
@@ -1615,7 +1615,7 @@ static int32_t daqbmc_bmc_get_config(const struct comedi_device *dev)
 /*
  * read the 57Q84 chip id 32-bit number
  */
-static uint32_t daqbmc_bmc_get_mui(struct comedi_device *dev)
+static uint32_t daqbmc_bmc_get_mui(const struct comedi_device *dev)
 {
 	struct daqbmc_private *devpriv = dev->private;
 	uint32_t val = 0;
@@ -1655,7 +1655,7 @@ static uint32_t daqbmc_bmc_get_mui(struct comedi_device *dev)
 /*
  * read the 57Q84 board firmware version
  */
-static uint32_t daqbmc_bmc_get_ver(struct comedi_device *dev)
+static uint32_t daqbmc_bmc_get_ver(const struct comedi_device *dev)
 {
 	struct daqbmc_private *devpriv = dev->private;
 	uint32_t val = 0;
@@ -2331,7 +2331,6 @@ static struct spi_driver spibmc_spi_driver = {
 static int32_t daqbmc_spi_probe(struct comedi_device * dev,
 	struct spi_param_type * spi_bmc)
 {
-	const struct daqbmc_board *thisboard = dev->board_ptr;
 
 	if (!spi_bmc->spi) {
 		dev_err(dev->class_dev, "no ADC spi channel detected\n");
@@ -2357,7 +2356,6 @@ static int32_t daqbmc_spi_probe(struct comedi_device * dev,
 
 	/* default setup */
 	spi_bmc->pic18 = CONF_Q84; /* Q84 mode 12 bits */
-	spi_bmc->chan = thisboard->n_aichan;
 
 	/*
 	 * SPI link data hardware setup
