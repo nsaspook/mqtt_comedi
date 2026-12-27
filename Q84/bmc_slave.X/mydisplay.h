@@ -39,7 +39,7 @@
 #include "eadog.h"
 #include "timers.h"
 
-void MyeaDogM_WriteStringAtPos(const uint8_t, const uint8_t, char *);
+void MyeaDogM_WriteStringAtPos(const uint8_t, const uint8_t, const char *);
 uint8_t update_lcd(uint8_t);
 uint8_t refresh_lcd(void);
 uint8_t set_vterm(const uint8_t);

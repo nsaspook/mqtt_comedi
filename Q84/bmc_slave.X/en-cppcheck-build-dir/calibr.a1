@@ -1,5 +1,35 @@
 <?xml version="1.0"?>
 <analyzerinfo>
+        <error id="simplecppPortabilityNoEofNewline" severity="portability" msg="No newline at end of file is undefined behavior in C." verbose="No newline at end of file is undefined behavior in C.">
+            <location file="mcc_generated_files/crc.h" line="419" column="15"/>
+        </error>
+        <error id="simplecppPortabilityNoEofNewline" severity="portability" msg="No newline at end of file is undefined behavior in C." verbose="No newline at end of file is undefined behavior in C.">
+            <location file="mcc_generated_files/adc.h" line="1143" column="15"/>
+        </error>
+        <error id="simplecppPortabilityNoEofNewline" severity="portability" msg="No newline at end of file is undefined behavior in C." verbose="No newline at end of file is undefined behavior in C.">
+            <location file="mcc_generated_files/spi1.h" line="73" column="16"/>
+        </error>
+        <error id="simplecppPortabilityNoEofNewline" severity="portability" msg="No newline at end of file is undefined behavior in C." verbose="No newline at end of file is undefined behavior in C.">
+            <location file="mcc_generated_files/pin_manager.h" line="848" column="18"/>
+        </error>
+        <error id="simplecppPortabilityNoEofNewline" severity="portability" msg="No newline at end of file is undefined behavior in C." verbose="No newline at end of file is undefined behavior in C.">
+            <location file="mcc_generated_files/mcc.h" line="130" column="18"/>
+        </error>
+        <error id="simplecppPortabilityNoEofNewline" severity="portability" msg="No newline at end of file is undefined behavior in C." verbose="No newline at end of file is undefined behavior in C.">
+            <location file="mcc_generated_files/tmr6.h" line="940" column="18"/>
+        </error>
+        <error id="simplecppPortabilityNoEofNewline" severity="portability" msg="No newline at end of file is undefined behavior in C." verbose="No newline at end of file is undefined behavior in C.">
+            <location file="mcc_generated_files/tmr4.h" line="905" column="18"/>
+        </error>
+        <error id="simplecppPortabilityNoEofNewline" severity="portability" msg="No newline at end of file is undefined behavior in C." verbose="No newline at end of file is undefined behavior in C.">
+            <location file="mcc_generated_files/tmr2.h" line="905" column="18"/>
+        </error>
+        <error id="simplecppPortabilityNoEofNewline" severity="portability" msg="No newline at end of file is undefined behavior in C." verbose="No newline at end of file is undefined behavior in C.">
+            <location file="mcc_generated_files/tmr0.h" line="360" column="18"/>
+        </error>
+        <error id="simplecppPortabilityNoEofNewline" severity="portability" msg="No newline at end of file is undefined behavior in C." verbose="No newline at end of file is undefined behavior in C.">
+            <location file="mcc_generated_files/spi2.h" line="79" column="16"/>
+        </error>
         <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;xc.h&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;xc.h&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
             <location file="calibr.h" line="14" column="2"/>
         </error>
@@ -168,16 +198,22 @@
         <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;stdbool.h&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;stdbool.h&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
             <location file="mcc_generated_files/spi2.h" line="56" column="2"/>
         </error>
+        <error id="redundantAssignment" severity="style" msg="Variable &apos;r_cal.crc&apos; is assigned an expression that holds the same value." verbose="Variable &apos;r_cal.crc&apos; is assigned an expression that holds the same value." cwe="563" hash="10250611582368680732" file0="calibr.c">
+            <location file="calibr.c" line="205" column="7"/>
+            <location file="calibr.c" line="192" column="22" info="Assuming condition is true"/>
+            <location file="calibr.c" line="190" column="14" info="crcVal_save is assigned &apos;r_cal.crc&apos; here."/>
+            <symbol>r_cal.crc</symbol>
+        </error>
   <FileInfo check="ctu">
-<function-call call-id="mcc_generated_files/crc.h:212:10" call-funcname="CRC_GetCalculatedResult" call-argnr="1" file="calibr.c" line="200" col="30" call-argexpr="0" call-argvaluetype="0" call-argvalue="0" call-argvalue-ufr="0"/><function-call call-id="mcc_generated_files/crc.h:212:10" call-funcname="CRC_GetCalculatedResult" call-argnr="2" file="calibr.c" line="200" col="30" call-argexpr="0x00" call-argvaluetype="0" call-argvalue="0" call-argvalue-ufr="0"/><function-call call-id="mcc_generated_files/crc.h:212:10" call-funcname="CRC_GetCalculatedResult" call-argnr="1" file="calibr.c" line="234" col="44" call-argexpr="0" call-argvaluetype="0" call-argvalue="0" call-argvalue-ufr="0"/><function-call call-id="mcc_generated_files/crc.h:212:10" call-funcname="CRC_GetCalculatedResult" call-argnr="2" file="calibr.c" line="234" col="44" call-argexpr="0x00" call-argvaluetype="0" call-argvalue="0" call-argvalue-ufr="0"/>  </FileInfo>
+<function-call call-id="mcc_generated_files/crc.h:212:10" call-funcname="CRC_GetCalculatedResult" call-argnr="1" file="calibr.c" line="234" col="44" call-argexpr="0" call-argvaluetype="0" call-argvalue="0" call-argvalue-ufr="0"/><function-call call-id="mcc_generated_files/crc.h:212:10" call-funcname="CRC_GetCalculatedResult" call-argnr="2" file="calibr.c" line="234" col="44" call-argexpr="0x00" call-argvaluetype="0" call-argvalue="0" call-argvalue-ufr="0"/>  </FileInfo>
   <FileInfo check="CheckUnusedFunctions">
     <functiondecl file="calibr.c" functionName="set_calibration" lineNumber="72" column="19"/>
     <functiondecl file="calibr.c" functionName="phy_chan4" lineNumber="153" column="7"/>
     <functiondecl file="calibr.c" functionName="phy_chan5" lineNumber="162" column="7"/>
     <functiondecl file="calibr.c" functionName="read_cal_data" lineNumber="174" column="6"/>
-    <functiondecl file="calibr.c" functionName="write_cal_data" lineNumber="212" column="6"/>
-    <functiondecl file="calibr.c" functionName="update_cal_data" lineNumber="242" column="6"/>
-    <functiondecl file="calibr.c" functionName="Volts_to_SOC" lineNumber="257" column="8"/>
+    <functiondecl file="calibr.c" functionName="write_cal_data" lineNumber="212" column="9"/>
+    <functiondecl file="calibr.c" functionName="update_cal_data" lineNumber="243" column="6"/>
+    <functiondecl file="calibr.c" functionName="Volts_to_SOC" lineNumber="258" column="8"/>
     <functioncall functionName="CRC_GetCalculatedResult"/>
     <functioncall functionName="CRC_Initialize"/>
     <functioncall functionName="CRC_IsCrcBusy"/>
@@ -216,5 +252,5 @@
     <filename>timers.h</filename>
     <filename>vconfig.h</filename>
   </includes>
-  <hash>8955407946939684488</hash>
+  <hash>7103098915218416140</hash>
 </analyzerinfo>

@@ -21,7 +21,7 @@ extern "C" {
 #include "calibr.h"
 #include "modbus_master.h"
 
-#define VER	"V0.79"
+#define VER	"V0.80"
 #define VER_N	0x00000079
 	/** \file vconfig.h
 	 * Software version and a brief doc for each version changes.
@@ -92,6 +92,7 @@ extern "C" {
 	 * V0.77 add ipaddress display from host
 	 * V0.78 remove extra spaces from log_format strings
 	 * V0.79 Fix WEM30 reactive power display issue when not a special display
+	 * V0.80 CPPCHECK fixes
 	 */
 
 	/*

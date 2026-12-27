@@ -201,7 +201,7 @@ void send_lcd_data_dma(const uint8_t strPtr)
 	start_lcd(); // start DMA transfer
 }
 
-void send_spi1_tic12400_dma(uint8_t *strPtr, const uint8_t len)
+void send_spi1_tic12400_dma(const uint8_t *strPtr, const uint8_t len)
 {
 	const uint8_t *mc_cmd = strPtr;
 
@@ -219,7 +219,7 @@ void send_spi1_tic12400_dma(uint8_t *strPtr, const uint8_t len)
 	TIC_CS_SetHigh();
 }
 
-void send_spi1_mc33996_dma(uint8_t *strPtr, const uint8_t len)
+void send_spi1_mc33996_dma(const uint8_t *strPtr, const uint8_t len)
 {
 	const uint8_t *mc_cmd = strPtr;
 

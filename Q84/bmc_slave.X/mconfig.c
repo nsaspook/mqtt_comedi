@@ -138,7 +138,7 @@ void vterm_dump(void)
  * update possible command messages from equipment
  * not being used now
  */
-void MyeaDogM_WriteStringAtPos(const uint8_t r, const uint8_t c, char *strPtr)
+void MyeaDogM_WriteStringAtPos(const uint8_t r, const uint8_t c, const char *strPtr)
 {
 	wait_lcd_done();
 	if (V.response.info == DIS_STR) {

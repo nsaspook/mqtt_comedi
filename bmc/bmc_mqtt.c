@@ -655,7 +655,7 @@ int32_t msgarrvd(void *context, char *topicName, int topicLen, MQTTClient_messag
 #ifdef DEBUG_REC
 	fprintf(fout, "COMEDI MQTT data\r\n");
 #endif
-	cJSON *data_result = json;
+	cJSON *data_result;
 
 	data_result = cJSON_GetObjectItemCaseSensitive(json, "Comedi_Request");
 

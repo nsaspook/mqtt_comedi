@@ -14,7 +14,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 "117 /ldrv/microchip/xc8/v4.00/pic/include/c99/stdio.h
 [v _printf `(i ~T0 @X0 0 ev`*Cuc ]
 "110 ./eadog.h
-[v _send_spi1_mc33996_dma `(v ~T0 @X0 0 ef2`*uc`Cuc ]
+[v _send_spi1_mc33996_dma `(v ~T0 @X0 0 ef2`*Cuc`Cuc ]
 "290 /root/.mchp_packs/Microchip/PIC18F-Q_DFP/1.31.492/xc8/pic/include/proc/pic18f57q84.h
 [; <" BOOTREG equ 038h ;# ">
 "322
@@ -3075,92 +3075,92 @@ Version 4.0 HI-TECH Software Intermediate Code
 [i _BON
 -> -> 255 `i `uc
 ]
-"170 ./vconfig.h
+"171 ./vconfig.h
 [v _TDELAY `Cus ~T0 @X0 1 s ]
 [i _TDELAY
 -> -> 3000 `i `us
 ]
-"171
+"172
 [v _SEQDELAY `Cus ~T0 @X0 1 s ]
 [i _SEQDELAY
 -> -> 10000 `i `us
 ]
-"172
+"173
 [v _LDELAY `Cus ~T0 @X0 1 s ]
 [i _LDELAY
 -> -> 2400 `i `us
 ]
-"173
+"174
 [v _WLDELAY `Cus ~T0 @X0 1 s ]
 [i _WLDELAY
 -> -> 1600 `i `us
 ]
-"174
+"175
 [v _SDELAY `Cus ~T0 @X0 1 s ]
 [i _SDELAY
 -> -> 100 `i `us
 ]
-"175
+"176
 [v _DDELAY `Cus ~T0 @X0 1 s ]
 [i _DDELAY
 -> -> 500 `i `us
 ]
-"176
+"177
 [v _DFLIP `Cus ~T0 @X0 1 s ]
 [i _DFLIP
 -> -> 1500 `i `us
 ]
-"177
+"178
 [v _ADCDELAY `Cuc ~T0 @X0 1 s ]
 [i _ADCDELAY
 -> -> 1 `i `uc
 ]
-"178
+"179
 [v _SWITCH_VTERM `Cuc ~T0 @X0 1 s ]
 [i _SWITCH_VTERM
 -> -> 70 `i `uc
 ]
-"179
+"180
 [v _SWITCH_DURATION `Cuc ~T0 @X0 1 s ]
 [i _SWITCH_DURATION
 -> -> 32 `i `uc
 ]
-"180
+"181
 [v _HOST_UART `Cuc ~T0 @X0 1 s ]
 [i _HOST_UART
 -> -> 1 `i `uc
 ]
-"181
+"182
 [v _CHK_DAY_TIME `Cus ~T0 @X0 1 s ]
 [i _CHK_DAY_TIME
 -> -> 1200 `i `us
 ]
-"182
+"183
 [v _BAT_DAY_COUNT `Cuc ~T0 @X0 1 s ]
 [i _BAT_DAY_COUNT
 -> -> 45 `i `uc
 ]
-"183
+"184
 [v _BAT_NIGHT_COUNT `Cuc ~T0 @X0 1 s ]
 [i _BAT_NIGHT_COUNT
 -> -> 90 `i `uc
 ]
-"184
+"185
 [v _PV_VOLTS_HIGH `Cuc ~T0 @X0 1 s ]
 [i _PV_VOLTS_HIGH
 -> -> 70 `i `uc
 ]
-"185
+"186
 [v _SPI_RESET_COUNTS `Cuc ~T0 @X0 1 s ]
 [i _SPI_RESET_COUNTS
 -> -> 6 `i `uc
 ]
-"187
+"188
 [v _ISR_TIME_SCALE `Cf ~T0 @X0 1 s ]
 [i _ISR_TIME_SCALE
 -> .38000.0 `f
 ]
-"196
+"197
 [v _log_format1 `Cuc ~T0 @X0 -> 134 `i e ]
 [i _log_format1
 :U ..
@@ -3300,7 +3300,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 -> 0 `c
 ..
 ]
-"202
+"203
 [v _log_format2 `Cuc ~T0 @X0 -> 134 `i e ]
 [i _log_format2
 :U ..
@@ -3440,7 +3440,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 -> 0 `c
 ..
 ]
-"208
+"209
 [v _log_format3 `Cuc ~T0 @X0 -> 134 `i e ]
 [i _log_format3
 :U ..
@@ -3580,7 +3580,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 -> 0 `c
 ..
 ]
-"214
+"215
 [v _log_format4 `Cuc ~T0 @X0 -> 134 `i e ]
 [i _log_format4
 :U ..
@@ -3721,7 +3721,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 ..
 ]
 [v F25615 `Cuc ~T0 @X0 -> 20 `i t ]
-"370
+"371
 [v _spin `F25615 ~T0 @X0 -> 6 `i e ]
 [i _spin
 :U ..
@@ -4077,7 +4077,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 "53
 [e = *U + &U . _mc_init 0 * -> -> -> 5 `i `ui `ux -> -> # *U &U . _mc_init 0 `ui `ux -> -> 255 `i `uc ]
 "55
-[e ( _send_spi1_mc33996_dma (2 , -> -> &U . _mc_init 0 `*v `*uc -> -> 6 `i `uc ]
+[e ( _send_spi1_mc33996_dma (2 , -> -> &U . _mc_init 0 `*v `*Cuc -> -> 6 `i `uc ]
 "56
 [e $ ! || || != -> *U + &U . _mc_init 0 * -> -> -> 3 `i `ui `ux -> -> # *U &U . _mc_init 0 `ui `ux `i -> 24 `i != -> *U + &U . _mc_init 0 * -> -> -> 4 `i `ui `ux -> -> # *U &U . _mc_init 0 `ui `ux `i -> 25 `i != -> *U + &U . _mc_init 0 * -> -> -> 5 `i `ui `ux -> -> # *U &U . _mc_init 0 `ui `ux `i -> 87 `i 3428  ]
 {
@@ -4088,15 +4088,15 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 [e :U 3428 ]
 "60
-[e ( _send_spi1_mc33996_dma (2 , -> -> &U _mc_pwm `*v `*uc -> -> 3 `i `uc ]
+[e ( _send_spi1_mc33996_dma (2 , -> -> &U _mc_pwm `*v `*Cuc -> -> 3 `i `uc ]
 "61
-[e ( _send_spi1_mc33996_dma (2 , -> -> &U _mc_onoff `*v `*uc -> -> 3 `i `uc ]
+[e ( _send_spi1_mc33996_dma (2 , -> -> &U _mc_onoff `*v `*Cuc -> -> 3 `i `uc ]
 "62
-[e ( _send_spi1_mc33996_dma (2 , -> -> &U _mc_gsrc `*v `*uc -> -> 3 `i `uc ]
+[e ( _send_spi1_mc33996_dma (2 , -> -> &U _mc_gsrc `*v `*Cuc -> -> 3 `i `uc ]
 "63
-[e ( _send_spi1_mc33996_dma (2 , -> -> &U _mc_sfpd `*v `*uc -> -> 3 `i `uc ]
+[e ( _send_spi1_mc33996_dma (2 , -> -> &U _mc_sfpd `*v `*Cuc -> -> 3 `i `uc ]
 "64
-[e ( _send_spi1_mc33996_dma (2 , -> -> &U _mc_olce `*v `*uc -> -> 3 `i `uc ]
+[e ( _send_spi1_mc33996_dma (2 , -> -> &U _mc_olce `*v `*Cuc -> -> 3 `i `uc ]
 "65
 [e ) -> -> 1 `i `a ]
 [e $UE 3427  ]
@@ -4117,12 +4117,12 @@ Version 4.0 HI-TECH Software Intermediate Code
 "71
 [e =| . _mc_onoff 1 -> -> & << & -> _data `ui -> -> 255 `i `ui -> 8 `i -> 65280 `ui `us `us ]
 "72
-[e ( _send_spi1_mc33996_dma (2 , -> -> &U . _mc_onoff 0 `*v `*uc -> -> 3 `i `uc ]
+[e ( _send_spi1_mc33996_dma (2 , -> -> &U . _mc_onoff 0 `*v `*Cuc -> -> 3 `i `uc ]
 "73
 [e :UE 3429 ]
 }
 [p f _printf 8650752 ]
-[a 2C 49 48 58 48 53 58 52 55 0 ]
+[a 2C 49 56 58 52 48 58 49 56 0 ]
 [a 4C 86 48 46 55 0 ]
-[a 1C 68 101 99 32 49 57 32 50 48 50 54 0 ]
+[a 1C 68 101 99 32 50 54 32 50 48 50 54 0 ]
 [a 3C 13 45 45 45 32 77 67 51 51 57 57 54 32 68 114 105 118 101 114 32 86 101 114 115 105 111 110 32 37 115 32 37 115 32 37 115 32 45 45 45 13 10 0 ]

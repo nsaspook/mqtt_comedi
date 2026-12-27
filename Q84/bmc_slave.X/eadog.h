@@ -106,8 +106,8 @@ extern "C" {
 	bool init_display(void);
 	void no_dma_set_lcd(void);
 	void send_lcd_data_dma(const uint8_t);
-	void send_spi1_tic12400_dma(uint8_t *, const uint8_t);
-	void send_spi1_mc33996_dma(uint8_t *, const uint8_t);
+	void send_spi1_tic12400_dma(const uint8_t *, const uint8_t);
+	void send_spi1_mc33996_dma(const uint8_t *, const uint8_t);
 	void send_lcd_cmd_dma(const uint8_t);
 	void send_lcd_pos_dma(const uint8_t);
 	void start_lcd(void);
